@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>RaceDisplay · Eigene Rundkurse</title>
+<style>
+*{box-sizing:border-box}body{max-width:680px;margin:6vh auto;padding:18px;background:#0b0f10;color:#e5efeb;font:17px/1.5 system-ui}
+fieldset{display:flex;flex-wrap:wrap;gap:12px;border:1px solid #455950;margin:16px 0;padding:16px}
+label{display:block;flex:1 1 190px}input,button,a{display:block;font:inherit;border:0;border-radius:6px;padding:10px}
+input{width:100%;margin-top:5px;background:#263331;color:white}button,a{cursor:pointer;background:#65efaf;color:#082317;font-weight:650}
+a{width:fit-content}li{margin:12px 0;overflow-wrap:anywhere}li button{display:inline;margin-left:12px;font-size:14px;padding:4px 8px}
+output{color:#ffd191}[hidden]{display:none}
+</style>
+<h1>Eigene Rundkurse</h1>
+<p>Lege die Start-Ziel-Linie quer zur Fahrbahn. Gib beide Endpunkte in Dezimalgrad (WGS84) ein. Deine Angaben bleiben in diesem Fenster und gehen beim Schließen verloren.</p>
+<form>
+<label>Streckenname<input required maxlength="39" name="track"></label>
+<fieldset><legend>Endpunkt A</legend>
+<label>Breitengrad<input required type="number" step="any" min="-90" max="90"></label>
+<label>Längengrad<input required type="number" step="any" min="-180" max="180"></label></fieldset>
+<fieldset><legend>Endpunkt B</legend>
+<label>Breitengrad<input required type="number" step="any" min="-90" max="90"></label>
+<label>Längengrad<input required type="number" step="any" min="-180" max="180"></label></fieldset>
+<label>Mindestzeit pro Runde in Sekunden<input type="number" required min="1" max="3600" value="20"></label>
+<p><button>Strecke hinzufügen</button></p><output></output>
+</form>
+<h2>Streckenpaket</h2>
+<p>Der Import ersetzt die Streckenauswahl. Sichere dein bisheriges Paket. Kopiere die neue Datei als <code>racedisplay/tracks/index.json</code> auf die Karte.</p>
+<ol></ol><a hidden download="index.json">index.json speichern</a>
+<script>
+const form=document.querySelector("form"), list=document.querySelector("ol"), link=document.querySelector("a");
+const tracks=[];
+function render(){
+  list.replaceChildren();
+  for(const entry of tracks){
+    const row=document.createElement("li"), remove=document.createElement("button");
+    row.textContent=entry.name+" · "+entry.startLine.join(", ");
+    remove.textContent="Entfernen";
+    remove.onclick=()=>{tracks.splice(tracks.indexOf(entry),1);render()};
+    row.append(remove);
+    list.append(row);
+  }
+  if(link.href) URL.revokeObjectURL(link.href);
+  link.hidden=!tracks.length;
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,tracks},null,2)],{type:"application/json"}));
+}
+form.onsubmit=event=>{
+  event.preventDefault();
+  const output=form.querySelector("output");
+  const name=form.elements.track.value.trim();
+  const [a,b,c,d,min_lap_s]=Array.from(form.querySelectorAll("input[type=number]"),i=>i.valueAsNumber);
+  const rad=Math.PI/180;
+  const length=12742000*Math.asin(Math.sqrt(Math.sin((c-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((d-b)*rad/2)**2));
+  if(!name||new TextEncoder().encode(name).length>39) return output.textContent="Name fehlt oder ist länger als 39 UTF-8-Bytes.";
+  if(!(length>=15&&length<=100)) return output.textContent="Wähle eine Linie von 15 bis 100 Metern Länge.";
+  if(tracks.length>=64||tracks.some(t=>t.name===name)) return output.textContent="Höchstens 64 unterschiedliche Streckennamen verwenden.";
+  const id="local_"+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,"0")).join("");
+  tracks.push({id,version:1,name,type:"circuit",startLine:[a,b,c,d],finishLine:null,splitLines:[],min_lap_s,outline_etag:null});
+  form.reset();
+  output.textContent="Hinzugefügt. Linienlänge "+Math.round(length)+" m.";
+  render();
+};
+</script>
+</html>

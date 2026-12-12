@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "tracks": [{
+    "id": "local_demo", "version": 1, "name": "Demo - nur Importtest",
+    "type": "circuit", "startLine": [50, 7, 50.0003, 7],
+    "finishLine": null, "splitLines": [], "min_lap_s": 20, "outline_etag": null
+  }]
+}
