@@ -23,5 +23,5 @@ Die Firmware wird ohne Gewähr bereitgestellt. Du nutzt sie auf eigenes Risiko, 
 
 ## Fremde Bestandteile
 
-Für Fremdbibliotheken in Firmware und USB-Installer gelten deren eigene Lizenzen. Die Lizenztexte des USB-Installers liegen im Installationspaket im Ordner `licenses`.
+Für Fremdbibliotheken in Firmware und USB-Installer gelten deren eigene Lizenzen. Die Lizenztexte liegen im Installationspaket im Ordner `licenses`, für die Firmware in `firmware-THIRD-PARTY.txt`.
 Namen und Marken von Fahrzeug- und Geräteherstellern gehören ihren Inhabern.
