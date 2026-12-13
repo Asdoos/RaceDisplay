@@ -1,8 +1,10 @@
 # RaceDisplay selbst bauen
 
-RaceDisplay zeigt Fahrzeugdaten und Rundenzeiten auf einem 4,3-Zoll-Touchscreen an. Du kannst zum Beispiel Öltemperatur und Drehzahl nebeneinander anzeigen oder mit einer RaceBox die aktuelle Runde mit deiner Bestzeit vergleichen. Das Projekt ist für Trackdays und den privaten, nichtkommerziellen Nachbau gedacht. Firmware und Portal sind kostenlos. Der Quellcode bleibt privat.
+Mit RaceDisplay kannst du auf einem 4,3-Zoll-Touchscreen deine Runde verfolgen und später im Fahrerportal auswerten. Für Rundenzeiten mit einer RaceBox brauchst du keine OBD-Verbindung. Welche Motordaten du zusätzlich einblenden kannst, hängt von deinem Fahrzeug ab.
 
-> **Stand des Nachbaus** · Die Anleitung ist ein Entwurf. Das öffentliche USB-Installationspaket für fabrikneue Boards fehlt noch. Auch der feste Einbau am Zündungsplus wird noch geprüft. Wenn du direkt losfahren möchtest, warte mit der Bestellung bis zur Freigabe.
+Das Projekt ist für Trackdays und den privaten, nichtkommerziellen Nachbau gedacht. Firmware und Portal sind kostenlos. Der Quellcode bleibt privat. Es gelten die [Lizenz und Nutzungsbedingungen](LICENSE.md).
+
+> **Öffentliche Beta** · Die Firmware für fabrikneue Boards ist freigegeben und lässt sich per USB installieren. Teste das Board zuerst am Tisch. Der feste Einbau am Zündungsplus wird noch geprüft und ist nicht freigegeben.
 
 ## Was möchtest du ausprobieren?
 
@@ -17,7 +19,7 @@ RaceDisplay zeigt Fahrzeugdaten und Rundenzeiten auf einem 4,3-Zoll-Touchscreen 
 
 1. Prüfe [Fahrzeug und Messwerte](fahrzeuge.md), bevor du Teile bestellst.
 2. Vergleiche die [Hardwarevarianten](hardware.md) und rechne mit der [Einkaufsliste](einkaufsliste.md) deinen Bedarf aus.
-3. Folge der [Bauanleitung](bauanleitung.md) und prüfe den [Stand der Erstinstallation](installation.md).
+3. Folge der [Bauanleitung](bauanleitung.md) und [installiere die Firmware](installation.md).
 4. [Richte das Display ein](einrichtung.md) und probiere die [Bedienung](bedienung.md) im Stand aus.
 5. Prüfe vor dem Trackday, [was offline funktioniert](offline.md). Bei Problemen hilft die [Fehlersuche](faq.md).
 

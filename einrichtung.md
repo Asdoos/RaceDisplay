@@ -19,7 +19,7 @@ Beginne mit dem [Tischtest](bauanleitung.md). Für die Grundeinstellungen brauch
 
 ## Fahrzeugprofil prüfen
 
-Öffne **Fahrzeuge** und prüfe das aktive Fahrzeug. Über **Hinzufügen** kannst du ein weiteres anlegen. Vergleiche die verfügbaren Werte mit den [Fahrzeugtests](fahrzeuge.md), bevor du Warnungen oder Schaltblitz konfigurierst.
+Öffne **Fahrzeuge** und prüfe das aktive Fahrzeug. Über **Hinzufügen** kannst du ein weiteres anlegen. Neue Fahrzeuge starten mit dem allgemeinen OBD-II-Profil. Prüfe die [verfügbaren Messwerte](fahrzeuge.md) an deinem Auto, bevor du Warnungen oder Schaltblitz konfigurierst.
 
 ## Optional mit dem Fahrerportal verbinden
 

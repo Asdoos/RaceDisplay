@@ -1,18 +1,18 @@
-# Welche Fahrzeugdaten sind verfügbar?
+# Welche Daten liefert dein Auto?
 
-Die ersten Fahrtests fanden mit einem **Seat Leon Cupra 5F, EA888 Gen3, DSG** statt. Die Tabelle fasst Beobachtungen vom 30.10.2026 zusammen. Ein angezeigter Messwert belegt den Empfang. Die Genauigkeit wurde noch nicht mit einem unabhängigen Diagnosegerät verglichen.
+Für Rundenzeiten und Live-Delta brauchst du eine RaceBox Mini oder Mini S und das passende Streckenlayout. Diese Funktionen arbeiten unabhängig vom Fahrzeugprofil.
 
-| Messwert | Beobachtung | Einschränkung |
-|---|---|---|
-| Drehzahl und Geschwindigkeit | Während der Fahrt aufgezeichnet | Kurzzeitige Lücken sind möglich |
-| Öl-, Kühlmittel- und Getriebetemperatur | Temperaturverläufe aufgezeichnet | Plausibel, noch ohne Referenzmessung |
-| Gang | Daten bei Vorwärtsfahrt empfangen | Zuordnung nach dem Test korrigiert. Aussetzer bei Schritttempo und Stellung im Stand noch prüfen. |
-| Ladedruck | Aus Saugrohrdruck und Umgebungsdruck berechnet | Messbereich eingeschränkt. Hohe Werte können abgeschnitten werden. |
-| Öldruck | Schaltzustände verfügbar | Kein kontinuierlicher Druckwert in bar |
+Für Motordaten nutzt RaceDisplay die OBD-II-Schnittstelle. Das allgemeine Profil fragt Standardwerte über klassisches CAN mit 11-Bit-Kennungen ab. Welche Werte du tatsächlich siehst, hängt von Motor, Getriebe und Steuergerät ab. Ein passender Stecker allein garantiert keine Unterstützung.
 
-## Du fährst ein anderes Auto?
+> **CAN FD wird nicht unterstützt.** Stellt dein Fahrzeug Messwerte am OBD-II-Anschluss ausschließlich über CAN FD bereit, kann RaceDisplay diese Werte nicht auslesen. Rundenzeiten und Live-Delta mit der RaceBox funktionieren unabhängig davon.
 
-Ein passender OBD-Stecker allein garantiert keine passenden Messwerte. Welche Daten verfügbar sind, hängt unter anderem von Motor, Getriebe und Steuergerät ab. Für andere Varianten liegt hier noch keine bestätigte Liste vor. Die Auswahl eines Fahrzeugnamens im Menü bestätigt keine Kompatibilität.
+---
+
+## Dein Fahrzeug einrichten
+
+Lege unter **Fahrzeuge** dein Auto an. Neue Fahrzeuge starten mit **OBD-II (generisch)**. Prüfe im Stand, welche Werte ankommen, bevor du die Anzeige und Warnungen einrichtest. Die Auswahl eines Fahrzeugnamens allein ändert das Profil nicht.
+
+## Erfahrungen teilen
 
 Für einen Erfahrungsbericht genügen Modell, Baujahr, Motor, Getriebe, Firmwareversion und eine Liste der empfangenen Werte. Lass Fahrgestellnummer, Kennzeichen, Standort und persönliche Fahrdaten weg.
 

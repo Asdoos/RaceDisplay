@@ -1,27 +1,23 @@
 # Firmware installieren
 
-## Fabrikneues Waveshare-Board
+## Neues Board per USB
 
-Verwende ausschließlich das freigegebene ZIP für **Waveshare ESP32-S3-Touch-LCD-4.3B mit 16 MB Flash**. Solange kein Paket angeboten wird, lass die Werkssoftware auf dem Gerät.
+Nur für das **Waveshare ESP32-S3-Touch-LCD-4.3B mit 16 MB Flash**. Die Erstinstallation löscht alle Daten auf dem Board, auch Einstellungen und Gerätezugang.
 
-**Die Erstinstallation löscht den gesamten Flash einschließlich Einstellungen und Gerätezugang.** Für ein bestehendes RaceDisplay nutze das SD-Update unten.
+1. Öffne diese Seite am Rechner in Chrome oder Edge. Verbinde nur das neue Board per USB-Datenkabel.
+2. Klicke auf **USB-Installation vorbereiten**. Prüfe Modell und Version, bevor du dem Löschen zustimmst.
+3. Wähle das USB-Gerät aus. Lass das Kabel angeschlossen, bis die Installation abgeschlossen ist und das Display neu startet.
 
-1. Vergleiche die SHA-256-Prüfsumme der ZIP-Datei mit der Downloadseite (Windows PowerShell `Get-FileHash DATEI.zip`, Linux `sha256sum DATEI.zip`). Bei Abweichung abbrechen.
-2. Entpacke das gesamte Paket. Verbinde nur das vorgesehene Board am Tisch per USB-Datenkabel. Schließe Programme, die den seriellen Anschluss verwenden.
-3. Öffne `Installation.html` in Chrome oder Edge am Rechner. Das funktioniert nach dem Entpacken auch ohne Netz. Vergleiche Modell und Version. Die automatische Prüfung kann Chip und Speichergröße erkennen, die Displayvariante musst du selbst prüfen.
-4. Bestätige das Löschen, wähle den Anschluss und warte bis zum Abschluss. Nach dem Neustart sollte das RaceDisplay-Logo erscheinen.
-5. Fehlt der Anschluss, prüfe Kabel und USB-Treiber. Nutze bei Bedarf den Download-Modus laut Board-Anleitung. Bei unterbrochener Installation wiederhole den Vorgang mit dem vollständigen Paket. Eine Alternative mit esptool steht in `USB.txt`.
+**Offline installieren:** Prüfe die SHA-256-Prüfsumme des freigegebenen ZIP-Pakets. Bei Abweichung abbrechen. Entpacke das ZIP vollständig und öffne `Installation.html` in Chrome oder Edge. Bei USB-Problemen hilft `USB.txt` im Paket.
 
-## Vorhandenes RaceDisplay per microSD aktualisieren
+## Update per microSD
 
-Voraussetzung ist eine für dein Board freigegebene Update-Datei. Sichere die Karte vor dem Update und sorge für eine durchgehende Stromversorgung.
+Wenn RaceDisplay schon läuft, nutze das SD-Update. Sichere vorher deine Karte.
 
-1. Kopiere die Datei als `firmware.bin` direkt auf die oberste Ebene der Karte. Entferne ältere Update-Dateien aus dem Ordner `update` nach einer Sicherung.
-2. Setze die Karte bei ausgeschaltetem Display ein. Starte das Gerät.
-3. Öffne **Menü → Dienst → Update von SD**. Vergleiche die angezeigte Version mit deiner Auswahl.
-4. Bestätige mit **Installieren**. Lass das Gerät während des Schreibens, des Neustarts und des anschließenden Selbsttests eingeschaltet.
-5. Prüfe nach dem Selbsttest unter **Dienst** die installierte Version. Normalerweise dauert der Selbsttest etwa 30 Sekunden.
+1. Kopiere die freigegebene `firmware.bin` direkt auf die Karte, nicht in einen Ordner. Entferne alte Update-Dateien aus dem Ordner `update`.
+2. Setze die Karte bei ausgeschaltetem Display ein. Schalte es ein und öffne **Menü → Dienst → Update von SD**.
+3. Prüfe die Version und tippe auf **Installieren**. Lass das Display während des Updates, des Neustarts und des Selbsttests eingeschaltet.
 
-Erscheint wieder die alte Version, kann das Gerät nach einem fehlgeschlagenen Selbsttest zurückgewechselt haben. Prüfe Datei und Stromversorgung vor einem neuen Versuch.
+Prüfe nach dem Selbsttest (etwa 30 Sekunden) die Version unter **Dienst**. Ist noch die alte Version aktiv, prüfe Datei und Stromversorgung.
 
 Weiter zur [Einrichtung](einrichtung.md).
