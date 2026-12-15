@@ -1,23 +1,23 @@
-# Welches Display passt?
+# Which display should I buy?
 
-Prüfe die **vollständige Modellbezeichnung** im Angebot. Die Zahl 4.3 allein beschreibt die Größe. Für den Referenzaufbau ist der Zusatz **B** entscheidend.
+Check the **full model number** in the listing. The number 4.3 describes the screen size. The **B** suffix identifies the variant used in the reference build.
 
-| Waveshare-Modell | Artikelnummer | Auswahlhilfe |
+| Waveshare model | Part number | Selection guide |
 |---|---|---|
-| ESP32-S3-Touch-LCD-4.3B | 27848 | Referenzboard ohne Gehäuse. Plane ein passendes Gehäuse ein. |
-| ESP32-S3-Touch-LCD-4.3B-BOX | 28141 | Variante mit Gehäuse. Prüfe vor dem Kauf den Platz für Kabel und Halter. Der Einbau dieser Variante ist noch nicht erprobt. |
+| ESP32-S3-Touch-LCD-4.3B | 27848 | Reference board. Budget for a separate enclosure. |
+| ESP32-S3-Touch-LCD-4.3B-BOX | 28141 | Includes an enclosure. Check clearance for cables and mounting hardware before buying. Installation of this variant remains untested. |
 
-Das Referenzboard kombiniert ein Touchdisplay mit 800 × 480 Pixeln, einen ESP32-S3 mit 16 MB Flash und 8 MB PSRAM, einen CAN-Anschluss und einen microSD-Steckplatz. Der CAN-Transceiver ist bereits auf der Platine. Ein ELM327-Bluetooth-Adapter ist für diesen Aufbau ungeeignet.
+The reference board combines an 800 × 480 touchscreen, an ESP32-S3 with 16 MB of flash and 8 MB of PSRAM, a CAN connector and a microSD slot. The CAN transceiver is on the board. An ELM327 Bluetooth adapter is unsuitable for this build.
 
-## Anschlüsse erkennen
+## Identify the connectors
 
-| Beschriftung | Verwendung |
+| Label | Use |
 |---|---|
-| USB-C | Daten und 5-V-Versorgung am Tisch |
-| TF | microSD-Karte für Aufzeichnungen und Updates |
-| CANH und CANL | Diagnoseverbindung zum Fahrzeug |
-| VIN und GND | Separater Gleichspannungseingang für die Fahrzeugversorgung |
+| USB-C | Data and 5 V bench power |
+| TF | microSD card for recordings and updates |
+| CANH and CANL | Vehicle diagnostics |
+| VIN and GND | Separate DC input for vehicle power |
 
-Vergleiche deine Platine mit der [Waveshare-Abbildung der Anschlüsse](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B). Der Hersteller nennt für den Gleichspannungseingang 7–36 V. Diese Angabe allein belegt keine Eignung für Spannungsspitzen im Fahrzeug.
+Compare your board with the [Waveshare connector diagram](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B). The manufacturer specifies 7–36 V for the DC input. This rating alone does not establish that the board can withstand voltage spikes in a vehicle.
 
-Weiter zur [Einkaufsliste](einkaufsliste.md).
+Continue to the [parts list](einkaufsliste.md).

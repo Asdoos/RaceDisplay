@@ -1,44 +1,46 @@
-# Erster Start mit RaceDisplay
+# First start
 
-Beginne mit dem [Tischtest](bauanleitung.md). Für die Grundeinstellungen brauchst du kein WLAN.
+Begin with the [bench test](bauanleitung.md). Basic setup works without Wi-Fi. Bilingual firmware starts in English. To change it, open **Settings → Display → Language** and restart the display. Units are independent of language.
 
-## Uhrzeit und Anzeige
+Newer firmware opens a **setup wizard** on the first start and after a factory reset. It leads through language, units, memory card check, vehicle, RaceBox, Wi-Fi and driver portal. Choosing the other language restarts the display once and continues with the units. **Next** passes any step and **Skip setup** leaves the wizard, so you reach the dashboard without a vehicle, RaceBox, internet connection or account. Start it again under **Settings → System → Setup wizard**. Its last page and **Settings → System → Demo lap** show a simulated lap without a vehicle; the status bar reads DEMO, nothing is recorded, and a tap on DEMO ends it. If your firmware starts directly on the dashboard, set the same things in the menu as described below. For older German-only builds, use the [German setup guide](de/einrichtung.md).
 
-Öffne über die drei Striche oben links das Menü. Unter **Einstellungen** kannst du Uhrzeit und Einheiten wählen. Wenn die Uhr zunächst `--:--` zeigt, stelle sie von Hand oder warte auf die Zeit der RaceBox. Über **Seiten** wählst du eine Anzeige aus.
+## Time and display
 
-## RaceBox verbinden
+Tap the three lines in the top left to open the menu. Choose the time and units under **Settings**. If the clock shows `--:--`, set it manually or wait for the RaceBox time. Select a dashboard under **Pages**.
 
-1. Schalte die RaceBox Mini oder Mini S ein und bringe sie für den Empfangstest ins Freie.
-2. Öffne **Einstellungen → RaceBox**, aktiviere Bluetooth und tippe auf **Suchen**.
-3. Wähle dein Gerät aus. Aktiviere bei Bedarf **Automatisch verbinden**.
-4. Prüfe im Menü das Satellitensymbol. Grün bedeutet, dass eine dreidimensionale Positionsbestimmung vorliegt.
+## Connect a RaceBox
 
-## Streckenlayout kontrollieren
+1. Turn on the RaceBox Mini or Mini S and take it outdoors to test reception.
+2. Open **Settings → RaceBox**, enable Bluetooth and tap **Search**.
+3. Select your device. Enable **Connect automatically** if desired.
+4. Check the satellite icon in the menu. Green indicates a 3D position fix.
 
-Öffne **Strecke** und vergleiche die gewählte Variante mit dem tatsächlich gefahrenen Layout. Eine Bluetooth-Verbindung allein liefert keine Startlinie. Bei leerer Liste brauchst du ein [Streckenpaket](offline.md).
+## Check the track layout
 
-## Fahrzeugprofil prüfen
+Open **Track** and match the selected variant to the layout you will drive. Bluetooth alone provides no start line. If the list is empty, install a [track package](offline.md).
 
-Öffne **Fahrzeuge** und prüfe das aktive Fahrzeug. Über **Hinzufügen** kannst du ein weiteres anlegen. Neue Fahrzeuge starten mit dem allgemeinen OBD-II-Profil. Prüfe die [verfügbaren Messwerte](fahrzeuge.md) an deinem Auto, bevor du Warnungen oder Schaltblitz konfigurierst.
+## Check the vehicle profile
 
-## Optional mit dem Fahrerportal verbinden
+Open **Vehicles** and check the active vehicle. Use **Add** to add another. New vehicles start with the generic OBD-II profile. Check [available readings](fahrzeuge.md) on your car before configuring alerts or the shift light.
 
-Für ein neues Konto öffne im Fahrerportal **Kostenlos registrieren** und fordere einen Link an. Folge dem Link innerhalb von 30 Minuten. Bei einem vorhandenen Konto ohne E-Mail öffne nach der Anmeldung **Passwort → E-Mail-Adresse hinterlegen**. Kopiere den Link aus der Mail in das Formular und bestätige mit deinem aktuellen Passwort. Unter **Passwort** kannst du ein Konto ohne zugeordnete Geräte auch wieder löschen.
+## Optional driver portal connection
 
-Für die Kopplung brauchst du ein Fahrerkonto und WLAN mit Internet. Bleibe im Stand und beende eine laufende Session. Wenn das Display bereits einen Gerätezugang hat, kannst du diesen weiterverwenden.
+Connect to a 2.4 GHz network under **Settings → Wi-Fi → Add network**. For a new account, select **Sign up for free** in the [driver portal](https://racedisplay.an-ri.com/app) and request a link. Follow it within 30 minutes. For an existing account without an email address, sign in and open **Password → Add email address**. Copy the emailed link into the form and confirm with your current password. You can also delete an account under **Password** if no devices are linked.
 
-1. Öffne am Display **Menü → Dienst → Code anfordern**.
-2. Melde dich im Fahrerportal an. Öffne **Meine Geräte → Display verbinden**.
-3. Gib den achtstelligen Code und einen Namen für dein Display ein. Wähle **Code übermitteln**. Der Code gilt fünf Minuten.
-4. Tippe am Display auf **Prüfen**. Nur wenn dein eigener Benutzername erscheint, wähle **Bestätigen → Verbinden**. Bei einem fremden Namen wähle **Neuer Code**.
-5. Tippe im Portal auf **Geräteliste aktualisieren**. Du kannst nun deine Offline-Strecken auswählen. Der automatische Upload bleibt zunächst ausgeschaltet.
+Pairing requires a driver account and Wi-Fi with internet access. Stay parked and end any active session. If the display already has device credentials, you can continue using them.
 
-Falls die Zeit abläuft oder der Dienst neu startet, fordere einen neuen Code an. Nach einem Verbindungsabbruch beim Bestätigen kannst du die Bestätigung wiederholen.
+1. On the display, open **Menu → Service → Request code**.
+2. Sign in to the driver portal. Open **My devices → Connect display**.
+3. Enter the eight-character code and a display name. Select **Submit code**. The code expires after five minutes.
+4. Tap **Check** on the display. Select **Confirm → Connect** only if you see your own username. For any other name, select **New code**.
+5. In the portal, tap **Refresh device list**. You can now select offline tracks. Automatic uploads remain off initially.
 
-### Gerät trennen oder weitergeben
+Request a new code if time runs out or the service restarts. If the connection drops during confirmation, you can retry.
 
-Wähle im Portal unter **Meine Geräte** das richtige Display und dann **Verbindung trennen**. Bisherige Fahrten bleiben in deinem Konto. Wähle danach am Display **Dienst → Zugang entfernen**. Dieser zweite Schritt löscht nur den lokalen Zugang.
+### Unlink or transfer a device
 
-Entferne vor einer Weitergabe die microSD-Karte und setze das Display auf Werkseinstellungen zurück. Auf der Karte können noch Fahrten und Sicherungen mit Zugangsdaten liegen. Verwende bei einem gebrauchten Display eine eigene, leere Karte.
+In the portal, select the correct display under **My devices** and choose **Disconnect**. Existing sessions stay in your account. Then select **Service → Remove access** on the display. This second step removes only the local credentials.
 
-Weiter zur [Bedienung](bedienung.md).
+Before handing over a device, remove the microSD card and reset the display to factory settings. The card may still contain sessions and backups with credentials. Use your own empty card in a secondhand display.
+
+Continue to [controls](bedienung.md).

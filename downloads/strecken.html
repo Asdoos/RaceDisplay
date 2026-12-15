@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
-<title>RaceDisplay · Eigene Rundkurse</title>
+<title>RaceDisplay</title>
 <style>
 *{box-sizing:border-box}body{max-width:680px;margin:6vh auto;padding:18px;background:#0b0f10;color:#e5efeb;font:17px/1.5 system-ui}
 fieldset{display:flex;flex-wrap:wrap;gap:12px;border:1px solid #455950;margin:16px 0;padding:16px}
@@ -11,7 +11,10 @@ label{display:block;flex:1 1 190px}input,button,a{display:block;font:inherit;bor
 input{width:100%;margin-top:5px;background:#263331;color:white}button,a{cursor:pointer;background:#65efaf;color:#082317;font-weight:650}
 a{width:fit-content}li{margin:12px 0;overflow-wrap:anywhere}li button{display:inline;margin-left:12px;font-size:14px;padding:4px 8px}
 output{color:#ffd191}[hidden]{display:none}
+select{float:right;font:inherit;color:inherit;background:#263331;padding:6px;border-radius:6px}
 </style>
+<body>
+<select id="language" aria-label="Sprache"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select>
 <h1>Eigene Rundkurse</h1>
 <p>Lege die Start-Ziel-Linie quer zur Fahrbahn. Gib beide Endpunkte in Dezimalgrad (WGS84) ein. Deine Angaben bleiben in diesem Fenster und gehen beim Schließen verloren.</p>
 <form>
@@ -29,6 +32,72 @@ output{color:#ffd191}[hidden]{display:none}
 <p>Der Import ersetzt die Streckenauswahl. Sichere dein bisheriges Paket. Kopiere die neue Datei als <code>racedisplay/tracks/index.json</code> auf die Karte.</p>
 <ol></ol><a hidden download="index.json">index.json speichern</a>
 <script>
+// Localize the original document before loading device or user data.
+const english = {
+  "Breitengrad": "Latitude",
+  "Der Import ersetzt die Streckenauswahl. Sichere dein bisheriges Paket. Kopiere die neue Datei als": "Importing replaces your track selection. Back up your current package. Copy the new file to",
+  "Eigene Rundkurse": "Custom circuits",
+  "Endpunkt A": "Endpoint A",
+  "Endpunkt B": "Endpoint B",
+  "Entfernen": "Remove",
+  "Hinzugefügt. Linienlänge": "Added. Line length",
+  "Hinzugefügt. Linienlänge ": "Added. Line length ",
+  "Höchstens 64 unterschiedliche Streckennamen verwenden.": "Use up to 64 unique track names.",
+  "Lege die Start-Ziel-Linie quer zur Fahrbahn. Gib beide Endpunkte in Dezimalgrad (WGS84) ein. Deine Angaben bleiben in diesem Fenster und gehen beim Schließen verloren.": "Place the start/finish line across the track. Enter both endpoints in decimal degrees (WGS84). Your data stays in this window and is lost when you close it.",
+  "Längengrad": "Longitude",
+  "Mindestzeit pro Runde in Sekunden": "Minimum lap time in seconds",
+  "Name fehlt oder ist länger als 39 UTF-8-Bytes.": "Enter a name of up to 39 UTF-8 bytes.",
+  "Sprache": "Language",
+  "Strecke hinzufügen": "Add track",
+  "Streckenname": "Track name",
+  "Streckenpaket": "Track package",
+  "Wähle eine Linie von 15 bis 100 Metern Länge.": "Choose a line between 15 and 100 metres long.",
+  "auf die Karte.": "on the microSD card.",
+  "index.json speichern": "Save index.json"
+};
+const languageKey="racedisplay.language";
+const languageSelect=document.getElementById("language");
+let language=new URLSearchParams(location.search).get("lang");
+if(language!=="de" && language!=="en"){
+  try{language=localStorage.getItem(languageKey);}catch{}
+  if(language!=="de")language="en";
+}
+const locale=language==="de"?"de-DE":"en-GB";
+function translate(text){
+  return language==="en" && Object.hasOwn(english,text)?english[text]:text;
+}
+const staticText=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(!node.parentElement.closest("script,style") && node.data.trim())staticText.push([node,node.data]);
+}
+for(const el of document.querySelectorAll("[title],[placeholder],[aria-label]")){
+  for(const name of ["title","placeholder","aria-label"]){
+    const attr=el.getAttributeNode(name);
+    if(attr)staticText.push([attr,attr.value]);
+  }
+}
+function localize(){
+  document.title="RaceDisplay · "+translate("Eigene Rundkurse");
+  languageSelect.value=document.documentElement.lang=language;
+  for(const [node,original] of staticText){
+    const key=original.trim();
+    node.nodeValue=original.replace(key,()=>translate(key));
+  }
+}
+localize();
+languageSelect.onchange=()=>{
+  const next=languageSelect.value;
+  const url=new URL(location.href);
+  try{localStorage.setItem(languageKey,next);url.searchParams.delete("lang");}
+  catch{url.searchParams.set("lang",next);}
+  language=next;
+  localize();
+  form.querySelector("output").textContent="";
+  render();
+};
+
 const form=document.querySelector("form"), list=document.querySelector("ol"), link=document.querySelector("a");
 const tracks=[];
 function render(){
@@ -36,7 +105,7 @@ function render(){
   for(const entry of tracks){
     const row=document.createElement("li"), remove=document.createElement("button");
     row.textContent=entry.name+" · "+entry.startLine.join(", ");
-    remove.textContent="Entfernen";
+    remove.textContent=translate("Entfernen");
     remove.onclick=()=>{tracks.splice(tracks.indexOf(entry),1);render()};
     row.append(remove);
     list.append(row);
@@ -52,14 +121,15 @@ form.onsubmit=event=>{
   const [a,b,c,d,min_lap_s]=Array.from(form.querySelectorAll("input[type=number]"),i=>i.valueAsNumber);
   const rad=Math.PI/180;
   const length=12742000*Math.asin(Math.sqrt(Math.sin((c-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((d-b)*rad/2)**2));
-  if(!name||new TextEncoder().encode(name).length>39) return output.textContent="Name fehlt oder ist länger als 39 UTF-8-Bytes.";
-  if(!(length>=15&&length<=100)) return output.textContent="Wähle eine Linie von 15 bis 100 Metern Länge.";
-  if(tracks.length>=64||tracks.some(t=>t.name===name)) return output.textContent="Höchstens 64 unterschiedliche Streckennamen verwenden.";
+  if(!name||new TextEncoder().encode(name).length>39) return output.textContent=translate("Name fehlt oder ist länger als 39 UTF-8-Bytes.");
+  if(!(length>=15&&length<=100)) return output.textContent=translate("Wähle eine Linie von 15 bis 100 Metern Länge.");
+  if(tracks.length>=64||tracks.some(t=>t.name===name)) return output.textContent=translate("Höchstens 64 unterschiedliche Streckennamen verwenden.");
   const id="local_"+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,"0")).join("");
   tracks.push({id,version:1,name,type:"circuit",startLine:[a,b,c,d],finishLine:null,splitLines:[],min_lap_s,outline_etag:null});
   form.reset();
-  output.textContent="Hinzugefügt. Linienlänge "+Math.round(length)+" m.";
+  output.textContent=translate("Hinzugefügt. Linienlänge ")+Math.round(length)+" m.";
   render();
 };
 </script>
+</body>
 </html>

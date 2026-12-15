@@ -1,15 +1,17 @@
-# Anschlussplan für den Referenzaufbau
+# Reference wiring diagram
 
-| Quelle | Ziel am Waveshare-Board | Funktion |
+> **Beta test status** · Permanent installation on ignition-switched power is not approved yet. Cranking, start-stop and shutdown tests are pending. A removable supply for portable use also remains untested. Leave the vehicle disconnected for the [bench test](bauanleitung.md).
+
+| Source | Waveshare board connection | Function |
 |---|---|---|
-| OBD-II, Kontakt 6 | CANH | CAN High |
-| OBD-II, Kontakt 14 | CANL | CAN Low |
-| Zündungsplus, Klemme 15, über eigene Sicherung | VIN | Geschaltete Versorgung |
-| Geeigneter Fahrzeugmassepunkt | GND | Rückleitung der Versorgung |
-| OBD-II, Kontakt 16 | Frei lassen und isolieren | Batteriespannung, kann bei ausgeschalteter Zündung anliegen |
+| OBD-II pin 6 | CANH | CAN High |
+| OBD-II pin 14 | CANL | CAN Low |
+| Ignition-switched power, terminal 15, with a dedicated fuse | VIN | Switched supply |
+| Suitable vehicle ground point | GND | Supply return |
+| OBD-II pin 16 | Leave disconnected and insulate | Battery voltage may be present even with the ignition off |
 
-**Klemme 15** ist die Bezeichnung für geschaltetes Plus im Bordnetz. Sie bezeichnet hier keinen Kontakt am OBD-Stecker.
+**Terminal 15** refers to ignition-switched positive voltage in the vehicle electrical system. It does not refer to an OBD connector pin.
 
-Grundlagen sind die [Anschlussübersicht von Waveshare](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) und die [OBD-II-Belegung von CSS Electronics](https://www.csselectronics.com/pages/obd2-explained-simple-intro). Für das konkrete Fahrzeug ist der Stromlaufplan maßgeblich.
+This diagram uses the [Waveshare connector overview](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) and the [CSS Electronics OBD-II pinout](https://www.csselectronics.com/pages/obd2-explained-simple-intro). The wiring diagram for your specific vehicle takes precedence.
 
-Zurück zur [Bauanleitung](bauanleitung.md).
+Return to the [assembly guide](bauanleitung.md).

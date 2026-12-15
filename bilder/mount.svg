@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="552" viewBox="0 0 1000 552" role="img" aria-labelledby="title desc">
+  <title id="title">RaceDisplay · 4.3B · 15° · mm</title>
+  <desc id="desc">A: 115.8 × 85 mm enclosure, four M2 screws, 99 × 73.2 mm centres. B: 15° plate, two 3.4 mm slots, 38 mm apart.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path fill="#165976" d="M0 0 6 3 0 6Z"/></marker>
+    <g id="hole" fill="white" stroke="#1b3646" stroke-width=".5">
+      <circle r="2.1"/><circle r="1.25"/><path d="M-4 0H4 M0-4V4" stroke-width=".23"/>
+    </g>
+    <g id="slot">
+      <rect x="-1.7" y="7.05" width="3.4" height="67.4" rx="1.7" fill="white" stroke="#1b3646" stroke-width=".5"/>
+      <path d="M0 3V78 M-3 8.75H3 M-3 72.75H3" stroke="#165976" stroke-width=".24" stroke-dasharray="3 .7 .5 .7"/>
+    </g>
+  </defs>
+  <rect width="1000" height="552" rx="12" fill="#f7fafb"/>
+  <g font-family="DejaVu Sans, sans-serif" font-size="21" fill="#162d3c">
+    <text x="34" y="43" font-weight="bold">RaceDisplay  /  4.3B</text>
+    <text x="965" y="43" text-anchor="end">v23   ·   mm</text>
+    <path d="M34 63H966" stroke="#baced6"/>
+    <!-- Coordinates are in mm before scaling. A shows the housing envelope. -->
+    <g transform="translate(78 169) scale(3.2)">
+      <rect width="115.8" height="85" rx="2" fill="#e1ebef" stroke="#1b3646" stroke-width=".55"/>
+      <use href="#hole" x="8.4" y="2.65"/><use href="#hole" x="107.4" y="2.65"/>
+      <use href="#hole" x="8.4" y="75.85"/><use href="#hole" x="107.4" y="75.85"/>
+    </g>
+    <g transform="translate(560 169) scale(3.2)">
+      <!-- Fusion v23, flat contact face projected onto XY. -->
+      <polygon points="101.35,78.5 85.82,78.5 85.82,78.5 5.9,78.5 5.49,78.49 5.07,78.44 3.46,77.99 2.04,77.11 0.94,75.89 0.24,74.41 0,72.8 0,5.7 0.29,3.94 1.13,2.35 2.43,1.09 4.08,0.28 5.9,0 113.98,0 115.81,0.28 117.45,1.09 118.76,2.35 119.6,3.94 119.89,5.7 119.89,72.8 119.65,74.41 118.95,75.89 117.84,77.11 116.43,77.99 114.81,78.44 114.81,78.44 114.4,78.49 113.98,78.5 101.35,78.5" fill="#e1ebef" stroke="#1b3646" stroke-width=".55"/>
+      <use href="#slot" x="45.491"/><use href="#slot" x="83.491"/>
+    </g>
+    <g fill="none" stroke="#618598" stroke-width="1.2">
+      <path d="M78 161V93 M449 161V93 M105 167V128 M422 167V128 M69 169H21 M69 441H21 M431 177.5H506 M431 411.7H506"/>
+      <path d="M560 161V93 M944 161V93 M705.6 176V128 M827.2 176V128 M552 169H520 M552 420H520 M837 197H908 M837 402H908"/>
+    </g>
+    <g fill="none" stroke="#165976" stroke-width="1.7" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M78 102H449"/><path d="M105 137H422"/><path d="M31 169V441"/><path d="M474 177.5V411.7"/>
+      <path d="M560 102H944"/><path d="M705.6 137H827.2"/><path d="M532 169V420"/><path d="M896 197V402"/>
+    </g>
+    <g text-anchor="middle" fill="#165976" stroke="#f7fafb" stroke-width="8" paint-order="stroke">
+      <text x="263" y="109">115.8</text><text x="263" y="144">99</text>
+      <text transform="translate(38 305) rotate(-90)">85</text><text transform="translate(481 295) rotate(-90)">73.2</text>
+      <text x="752" y="109">119.89</text><text x="766" y="144">38</text>
+      <text transform="translate(539 295) rotate(-90)">78.5</text><text stroke="#e1ebef" transform="translate(903 300) rotate(-90)">64</text>
+    </g>
+    <g font-size="36" font-weight="bold" fill="#163a4e"><text x="249" y="301">A</text><text x="610" y="301">B</text></g>
+    <g text-anchor="middle" font-weight="bold">
+      <text x="263" y="486">4 × M2 × 16</text><text x="752" y="486">15°   ·   2 × (3.4 × 67.4)</text>
+    </g>
+    <path d="M34 509H966" stroke="#baced6"/>
+    <text x="34" y="537" font-size="16">A   115.8 × 85 × 21.6</text><text x="560" y="537" font-size="16">B   121.2 × 78.5 × 34.87</text>
+  </g>
+</svg>

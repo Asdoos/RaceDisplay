@@ -1,14 +1,14 @@
-# Fehlersuche
+# Troubleshooting
 
-| Beobachtung | Erster Prüfschritt |
+| Symptom | First check |
 |---|---|
-| Das Board leuchtet, aber der Rechner erkennt es nicht. | Anderes USB-Datenkabel direkt am Rechner testen. Reine Ladekabel liefern nur Strom. |
-| Nach dem Auspacken erscheint ein Testprogramm. | Das ist vermutlich die Werkssoftware. [Installiere RaceDisplay per USB](installation.md). |
-| Das Display meldet einen Kartenfehler. | Gerät ausschalten, Karte entnehmen und am Rechner lesen. Daten sichern. FAT32 oder exFAT und richtigen Sitz prüfen. |
-| Am Tisch fehlen Drehzahl und Temperaturen. | Ohne Fahrzeugverbindung ist das normal. Bei angeschlossenem Fahrzeug die [Kompatibilität](fahrzeuge.md) prüfen. |
-| Die RaceBox ist verbunden, aber das Satellitensymbol bleibt rot. | Im Freien mit freier Sicht zum Himmel auf eine gültige Position warten. |
-| Das Display meldet „keine Strecke“. | Ein [Streckenpaket](offline.md) einspielen und das Layout prüfen. |
-| Das Display startet beim Anlassen neu. | Einbauprüfung abbrechen und die Versorgung durch den Kfz-Fachbetrieb prüfen lassen. |
-| Das Update wird nicht gefunden. | Prüfe, ob die Datei direkt auf der Karte liegt und tatsächlich `firmware.bin` heißt. Achte auf doppelte Dateiendungen. |
+| The board lights up but the computer cannot detect it. | Try another USB data cable directly on the computer. Charging-only cables provide power alone. |
+| A test program appears on a new board. | This is probably the factory software. [Install RaceDisplay via USB](installation.md). |
+| The display reports a card error. | Power off, remove the card and read it on a computer. Back up your data. Check for FAT32 or exFAT and seat the card correctly. |
+| RPM and temperature readings are missing on the bench. | This is normal without a vehicle. If connected, check [compatibility](fahrzeuge.md). |
+| The RaceBox is connected but the satellite icon stays red. | Wait outdoors with a clear view of the sky for a valid position. |
+| The display says “No track”. | Install a [track package](offline.md) and check the layout. |
+| The display restarts when the engine cranks. | Stop the installation test and have an automotive specialist inspect the power supply. |
+| The update is missing. | Check that the file is in the root of the card and named exactly `firmware.bin`. Look for double extensions. |
 
-Zurück zur [Übersicht](README.md).
+Return to the [overview](README.md).

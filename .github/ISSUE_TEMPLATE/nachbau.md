@@ -1,19 +1,19 @@
 ---
-name: Nachbauproblem
-about: Fehler bei Montage, Installation oder Bedienung melden
-title: "[Nachbau] "
+name: Build issue
+about: Report a problem with assembly, installation or operation
+title: "[Build] "
 ---
 
-## Aufbau
+## Setup
 
-- Board und aufgedruckte Variante
-- Firmwareversion und Installationsweg
-- Bei USB-Problemen Betriebssystem und Browser
+- Board and variant printed on it
+- Firmware version and installation method
+- Operating system and browser for USB issues
 
-## Was hast du gemacht?
+## What did you do?
 
-Nenne das Kapitel und den Schritt. Beschreibe, was du erwartet hast und was stattdessen passiert ist.
+Include the chapter and step. Describe what you expected and what happened instead.
 
-## Was hast du bereits geprüft?
+## What have you checked so far?
 
-Bitte keine Kopplungscodes, Zugangsdaten, Fahrzeugkennungen, Standortdaten oder privaten Aufzeichnungen veröffentlichen. Schwärze sie auch in Fotos und Fehlermeldungen.
+Keep pairing codes, credentials, vehicle identifiers, location data and private recordings out of the report. Redact them from photos and error messages as well.

@@ -1,19 +1,17 @@
-# Welche Daten liefert dein Auto?
+# Which data can your vehicle provide?
 
-Für Rundenzeiten und Live-Delta brauchst du eine RaceBox Mini oder Mini S und das passende Streckenlayout. Diese Funktionen arbeiten unabhängig vom Fahrzeugprofil.
+Lap times and live deltas require a RaceBox Mini or Mini S and the correct track layout. These features work independently of the vehicle profile.
 
-Für Motordaten nutzt RaceDisplay die OBD-II-Schnittstelle. Das allgemeine Profil fragt Standardwerte über klassisches CAN mit 11-Bit-Kennungen ab. Welche Werte du tatsächlich siehst, hängt von Motor, Getriebe und Steuergerät ab. Ein passender Stecker allein garantiert keine Unterstützung.
+RaceDisplay reads engine data through OBD-II. The generic profile requests standard readings over Classical CAN with 11-bit identifiers. The available readings depend on the engine, transmission and ECU. A matching connector alone does not guarantee support.
 
-> **CAN FD wird nicht unterstützt.** Stellt dein Fahrzeug Messwerte am OBD-II-Anschluss ausschließlich über CAN FD bereit, kann RaceDisplay diese Werte nicht auslesen. Rundenzeiten und Live-Delta mit der RaceBox funktionieren unabhängig davon.
+> **CAN FD is unsupported.** RaceDisplay cannot read values that your vehicle provides exclusively over CAN FD at the OBD-II port. RaceBox lap times and live deltas still work.
 
----
+## Set up your vehicle
 
-## Dein Fahrzeug einrichten
+Add your car under **Vehicles**. New vehicles start with the generic OBD-II profile, labelled **OBD-II (generisch)**. While parked, check which readings arrive before setting up the dashboard and alerts. Selecting a vehicle name alone leaves the profile unchanged.
 
-Lege unter **Fahrzeuge** dein Auto an. Neue Fahrzeuge starten mit **OBD-II (generisch)**. Prüfe im Stand, welche Werte ankommen, bevor du die Anzeige und Warnungen einrichtest. Die Auswahl eines Fahrzeugnamens allein ändert das Profil nicht.
+## Share your results
 
-## Erfahrungen teilen
+Include the model, model year, engine, transmission, firmware version and a list of readings received. Omit the VIN, registration plate, location and personal driving data.
 
-Für einen Erfahrungsbericht genügen Modell, Baujahr, Motor, Getriebe, Firmwareversion und eine Liste der empfangenen Werte. Lass Fahrgestellnummer, Kennzeichen, Standort und persönliche Fahrdaten weg.
-
-Zur [Einkaufsliste](einkaufsliste.md).
+See the [parts list](einkaufsliste.md).

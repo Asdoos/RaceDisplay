@@ -1,21 +1,21 @@
-# Bedienung im Stand
+# Using the display while parked
 
-| Aufgabe | So geht es |
+| Task | Action |
 |---|---|
-| Menü öffnen | Oben links auf die drei Striche tippen |
-| Eine Ebene zurück | Auf den Pfeil oben links tippen |
-| Fahrseite wechseln | Nach links oder rechts wischen |
-| Alle Fahrseiten ansehen | Im Menü **Seiten** öffnen |
-| Status der Datenquellen prüfen | Vom oberen Rand nach unten wischen |
-| Streckenvariante kontrollieren | Im Menü **Strecke** öffnen |
+| Open the menu | Tap the three lines in the top left |
+| Go back one level | Tap the arrow in the top left |
+| Change dashboard pages | Swipe left or right |
+| See all dashboard pages | Open **Pages** in the menu |
+| Check data sources | Swipe down from the top edge |
+| Check the track layout | Open **Track** in the menu |
 
-## Vor dem ersten Stint
+## Before your first stint
 
-- [ ] Die Karte ist eingelegt und es erscheint keine Kartenwarnung.
-- [ ] Uhrzeit, Fahrzeug und Anzeige stimmen.
-- [ ] Bei Nutzung von OBD kommen die erwarteten Fahrzeugwerte an.
-- [ ] Für die Zeitnahme ist die RaceBox verbunden, das Satellitensymbol grün und die richtige Strecke gewählt.
+- [ ] The card is in place and there is no card warning.
+- [ ] The time, vehicle and display settings are correct.
+- [ ] If using OBD, the expected readings appear.
+- [ ] For lap timing, the RaceBox is connected, the satellite icon is green and the correct track is selected.
 
-Mit gültiger Position und passendem Layout beginnt die automatische Zeitnahme beim Überfahren der Startlinie. Prüfe nach der Fahrt im Stand, ob die Session gespeichert wurde. Bediene das Display nur im Stand und beachte weiterhin die serienmäßigen Warnanzeigen des Fahrzeugs.
+With a valid position and matching layout, timing starts automatically when you cross the start line. After driving, park and check that the session was saved. Operate the display only while stationary and continue to monitor the vehicle’s own warning lights.
 
-Zur [Fehlersuche](faq.md).
+See [troubleshooting](faq.md).
