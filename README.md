@@ -6,6 +6,8 @@ Das Projekt ist für Trackdays und den privaten, nichtkommerziellen Nachbau geda
 
 > **Öffentliche Beta** · Die Firmware für fabrikneue Boards ist freigegeben und lässt sich per USB installieren. Teste das Board zuerst am Tisch. Der feste Einbau am Zündungsplus wird noch geprüft und ist nicht freigegeben.
 
+Roadmap ansehen · [Deutsch](de/roadmap.md) · [English](roadmap.md)
+
 ## Was möchtest du ausprobieren?
 
 | Ziel | Was du dafür brauchst |
